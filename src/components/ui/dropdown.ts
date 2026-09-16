@@ -11,7 +11,8 @@ type DropdownOption = {
   label: string;
 };
 
-const CHEVRON = `<svg part="chevron" viewBox="0 0 12 12" aria-hidden="true">
+const CHEVRON = `
+  <svg part="chevron" viewBox="0 0 12 12" aria-hidden="true">
     <path d="M3 4.75 6 7.75l3-3" fill="none" stroke="currentColor" stroke-width="1.25"
       stroke-linecap="round" stroke-linejoin="round" />
   </svg>`;
@@ -75,10 +76,11 @@ export class UIDropdown extends HTMLElement {
   #render() {
     const shadowRoot = createShadowRoot(this);
     shadowRoot.adoptedStyleSheets = [styleSheet];
-    shadowRoot.innerHTML = `<button part="trigger" type="button" aria-haspopup="menu" aria-expanded="false">
-        <span part="label"></span>${CHEVRON}
-      </button>
-      <div part="menu" role="menu" hidden></div>`;
+    shadowRoot.innerHTML = `
+    <button part="trigger" type="button" aria-haspopup="menu" aria-expanded="false">
+      <span part="label"></span>${CHEVRON}
+    </button>
+    <div part="menu" role="menu" hidden></div>`;
 
     const trigger = shadowRoot.querySelector('button');
     const label = shadowRoot.querySelector<HTMLElement>('[part="label"]');

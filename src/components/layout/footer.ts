@@ -8,8 +8,10 @@ export class LayoutFooter extends HTMLElement {
   connectedCallback() {
     const shadowRoot = createShadowRoot(this);
     shadowRoot.adoptedStyleSheets = [styleSheet];
-    shadowRoot.innerHTML = `<p>&copy; ${new Date().getFullYear()} Junyeong Heo &middot;
-      <a href="https://github.com/junyeongh">GitHub</a></p>`;
+    shadowRoot.innerHTML = `
+    <p>&copy; ${new Date().getFullYear()} Junyeong Heo &middot;
+      <a href="https://github.com/junyeongh">GitHub</a>
+    </p>`;
   }
 }
 

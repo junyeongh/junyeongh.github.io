@@ -42,7 +42,8 @@ export class LayoutHeader extends HTMLElement {
 
     const shadowRoot = createShadowRoot(this);
     shadowRoot.adoptedStyleSheets = [styleSheet];
-    shadowRoot.innerHTML = `<div class="brand">
+    shadowRoot.innerHTML = `
+      <div class="brand">
         <p class="name"><a href="/">Junyeong Heo</a></p>
         <nav aria-label="Primary">${links}</nav>
       </div>`;
