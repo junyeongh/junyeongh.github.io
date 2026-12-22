@@ -10,6 +10,7 @@ export class LayoutFooter extends HTMLElement {
     shadowRoot.adoptedStyleSheets = [styleSheet];
     shadowRoot.innerHTML = `
     <p>&copy; ${new Date().getFullYear()} Junyeong Heo &middot;
+      <a href="mailto:yeong.heo@outlook.com">yeong.heo@outlook.com</a> &middot;
       <a href="https://github.com/junyeongh">GitHub</a>
     </p>`;
   }
