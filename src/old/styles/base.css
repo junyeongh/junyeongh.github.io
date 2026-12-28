@@ -1,0 +1,94 @@
+/* a few resets from tailwind's preflight in addition to modern-normalize */
+/* https://github.com/tailwindlabs/tailwindcss/blob/main/packages/tailwindcss/theme.css */
+hr {
+  height: 0;
+  color: inherit;
+  border-top-width: 1px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/* ---- base ---- */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: clamp(1.5rem, 7vw, 4rem) var(--space-4) var(--space-7);
+  background: var(--color-surface-canvas);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-body);
+  line-height: 1.7;
+  /* Korean breaks between words, not inside them. */
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+@media (width < 24rem) {
+  body {
+    padding-inline: var(--space-3);
+  }
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+
+h1 {
+  font-size: var(--font-size-lede);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+}
+
+h2 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+h3 {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+p {
+  margin: var(--space-3) 0 0;
+}
+
+/* ---- avoid a flash of unstyled custom elements ---- */
+
+layout-header:not(:defined),
+layout-footer:not(:defined) {
+  visibility: hidden;
+}
+
+layout-header:not(:defined) {
+  display: block;
+  min-height: 6rem;
+  margin-bottom: var(--space-5);
+}
+
+/* ---- language variants (?lang=en|ko, see lib/i18n.ts) ---- */
+/* Markup tagged `data-lang` shows only under a matching <html lang>, so the
+   right language is painted before scripting runs. */
+
+[data-lang] {
+  display: none;
+}
+
+html[lang='en'] [data-lang~='en'],
+html[lang='ko'] [data-lang~='ko'] {
+  display: revert;
+}

@@ -1,0 +1,29 @@
+/* Shared by the page and the shadow roots, which page styles can't reach. */
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--color-link);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.25em;
+
+  &:visited {
+    text-decoration-color: var(--color-link-visited);
+  }
+
+  &:hover {
+    color: var(--color-link);
+    text-decoration-thickness: 2.5px;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-focus-outline);
+    outline-offset: 3px;
+  }
+}
+
+a[href^='http']::after {
+  color: var(--color-text-secondary);
+  content: ' ↗';
+  font-size: 0.8em;
+}

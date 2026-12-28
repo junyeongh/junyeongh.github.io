@@ -47,8 +47,9 @@ function routeFor(pathname: string): string | null {
   if (candidate.endsWith('/')) {
     candidate += 'index.html';
   } else if (!candidate.endsWith('.html')) {
-    // GitHub Pages serves /about from about.html; match that in dev.
-    candidate += '.html';
+    // GitHub Pages serves /about from about.html, and /old from old/index.html; match that in dev.
+    const page = `${candidate}.html`;
+    candidate = existsSync(resolve(routesDirectory, `.${page}`)) ? page : `${candidate}/index.html`;
   }
 
   const file = resolve(routesDirectory, `.${candidate}`);

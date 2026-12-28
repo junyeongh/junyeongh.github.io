@@ -1,0 +1,130 @@
+@import 'modern-normalize/modern-normalize.css';
+@import './token.css';
+@import './base.css';
+@import './link.css';
+
+.wrap {
+  max-width: var(--layout-content-measure);
+  margin: 0 auto;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.note {
+  display: block;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-control);
+}
+
+.prose p:first-child {
+  margin-top: 0;
+  text-wrap: pretty;
+}
+
+.prose.lead p:first-child {
+  font-size: var(--font-size-lede);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+}
+
+/* ---- a heading beside its content, above it on a narrow screen ---- */
+.section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-5);
+
+  > h2 {
+    flex: 0 0 6rem;
+  }
+
+  > div {
+    flex: 1 1 20rem;
+    min-width: 0;
+
+    > p:first-child,
+    > recent-posts:empty + p {
+      margin-top: 0;
+    }
+  }
+}
+
+.entries {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  time {
+    margin-top: var(--space-1);
+  }
+
+  p {
+    margin-top: var(--space-1);
+  }
+
+  &.spacious {
+    gap: var(--space-4);
+  }
+}
+
+.resumes {
+  margin-top: var(--space-2);
+
+  a {
+    display: inline-block;
+    margin-right: var(--space-4);
+    font-weight: 500;
+  }
+
+  a + a {
+    color: var(--color-text-secondary);
+    font-weight: inherit;
+
+    &:hover {
+      color: var(--color-link);
+    }
+  }
+}
+
+.group {
+  margin-top: var(--space-5);
+
+  + .contacts {
+    margin-top: var(--space-3);
+  }
+}
+
+.contacts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: var(--space-4) 0 0;
+
+  > div {
+    display: flex;
+    gap: var(--space-4);
+  }
+
+  dt {
+    flex: 0 0 6rem;
+    color: var(--color-text-secondary);
+  }
+
+  dd {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+  }
+}
