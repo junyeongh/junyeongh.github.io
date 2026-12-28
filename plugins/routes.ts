@@ -16,7 +16,7 @@ import { fileURLToPath, URL } from 'node:url';
   routes/about.html back to about.html on the way out.
    ------------------------------------------------------------------ */
 
-const routesDirectory = fileURLToPath(new URL('../src/routes/', import.meta.url));
+export const routesDirectory = fileURLToPath(new URL('../src/routes/', import.meta.url));
 const ROUTES_PREFIX = 'routes/';
 
 /** Absolute path of every route, for `build.rolldownOptions.input`. */
