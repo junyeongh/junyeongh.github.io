@@ -3,9 +3,78 @@
 @import './base.css';
 @import './link.css';
 
-.wrap {
-  max-width: var(--layout-content-measure);
-  margin: 0 auto;
+/* ---- every page starts level with its own item in the menu ---- */
+main {
+  --menu-index: 0;
+  --first-line: 1.75rem;
+
+  grid-row: 2;
+  grid-column: 2;
+  margin-top: calc(var(--menu-index) * var(--menu-row) + (var(--menu-row) - var(--first-line)) / 2);
+}
+
+main:has(> .prose) {
+  --first-line: 2.25rem;
+}
+
+layout-header[current='about'] ~ main {
+  --menu-index: 1;
+}
+
+layout-header[current='experience'] ~ main {
+  --menu-index: 2;
+}
+
+layout-header[current='contact'] ~ main {
+  --menu-index: 3;
+}
+
+main > h1.visually-hidden + * {
+  margin-top: 0;
+}
+
+@media (width < 52rem) {
+  body {
+    display: block;
+    padding-top: var(--space-4);
+  }
+
+  layout-header {
+    display: block;
+    max-width: var(--layout-content-measure);
+    min-height: 9.25rem;
+    margin: 0 auto;
+  }
+
+  body main {
+    max-width: var(--layout-content-measure);
+    margin: var(--space-2) auto 0;
+  }
+}
+
+@media (width < 24rem) {
+  body {
+    padding-inline: var(--space-3);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  main {
+    view-transition-name: main;
+  }
+
+  /* Named from here because names given inside a shadow root don't take part. */
+  layout-header::part(link-line) {
+    view-transition-name: link-line;
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: 260ms;
+  }
 }
 
 .visually-hidden {
@@ -26,32 +95,18 @@
 
 .prose p:first-child {
   margin-top: 0;
+  font-size: 1.5rem;
+  line-height: 2.25rem;
+  letter-spacing: -0.01em;
   text-wrap: pretty;
 }
 
-.prose.lead p:first-child {
-  font-size: var(--font-size-lede);
-  font-weight: 500;
-  line-height: 1.5;
-  letter-spacing: -0.015em;
-}
-
-/* ---- a heading beside its content, above it on a narrow screen ---- */
 .section {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-4);
-  margin-top: var(--space-5);
-
-  > h2 {
-    flex: 0 0 6rem;
-  }
+  margin-top: var(--space-6);
 
   > div {
-    flex: 1 1 20rem;
-    min-width: 0;
+    margin-top: var(--space-3);
 
-    > p:first-child,
     > recent-posts:empty + p {
       margin-top: 0;
     }
@@ -85,12 +140,10 @@
   a {
     display: inline-block;
     margin-right: var(--space-4);
-    font-weight: 500;
   }
 
   a + a {
     color: var(--color-text-secondary);
-    font-weight: inherit;
 
     &:hover {
       color: var(--color-link);
@@ -99,7 +152,7 @@
 }
 
 .group {
-  margin-top: var(--space-5);
+  margin-top: var(--space-6);
 
   + .contacts {
     margin-top: var(--space-3);

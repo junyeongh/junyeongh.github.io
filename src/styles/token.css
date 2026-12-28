@@ -1,4 +1,4 @@
-@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap');
 
 /* ------------------------------------------------------------------
   Design tokens.
@@ -12,21 +12,21 @@
   color-scheme: light dark;
 
   /* Primitive tokens */
-  --color-neutral-0: #fdfdfc;
-  --color-neutral-50: #e8e8e3;
-  --color-neutral-100: #e2e2dd;
-  --color-neutral-300: #a3a39b;
-  --color-neutral-500: #6b6b66;
-  --color-neutral-700: #2e2e2a;
-  --color-neutral-900: #1a1a18;
-  --color-neutral-950: #161614;
+  --color-neutral-0: #f0f4f1;
+  --color-neutral-50: #dce6e1;
+  --color-neutral-100: #cfdbd5;
+  --color-neutral-300: #9aaca6;
+  --color-neutral-500: #566762;
+  --color-neutral-700: #33423e;
+  --color-neutral-900: #1f2f2b;
+  --color-neutral-950: #18211f;
   --color-red-700: #b91c1c;
-  --color-blue-300: #8fa6ff;
-  --color-blue-600: #2347e0;
-  --color-purple-300: #cf9be8;
-  --color-purple-600: #8a3fb0;
+  --color-celadon-300: #8ccbb9;
+  --color-celadon-600: #24705f;
+  --color-plum-300: #c3aacb;
+  --color-plum-600: #76587f;
 
-  --font-sans: 'Pretendard Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: 'Gowun Dodum', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-size-sm: 0.75rem;
   --font-size-md: 0.875rem;
   --font-size-base: 1rem;
@@ -64,8 +64,8 @@
   --color-text-primary: var(--color-neutral-900);
   --color-text-secondary: var(--color-neutral-500);
   --color-border-subtle: var(--color-neutral-100);
-  --color-link: var(--color-blue-600);
-  --color-link-visited: var(--color-purple-600);
+  --color-link: var(--color-celadon-600);
+  --color-link-visited: var(--color-plum-600);
   --color-action-primary-background: var(--color-neutral-900);
   --color-action-primary-foreground: var(--color-neutral-0);
   --color-action-secondary-background: var(--color-neutral-50);
@@ -86,8 +86,8 @@
     --color-text-primary: var(--color-neutral-50);
     --color-text-secondary: var(--color-neutral-300);
     --color-border-subtle: var(--color-neutral-700);
-    --color-link: var(--color-blue-300);
-    --color-link-visited: var(--color-purple-300);
+    --color-link: var(--color-celadon-300);
+    --color-link-visited: var(--color-plum-300);
     --color-action-primary-background: var(--color-neutral-50);
     --color-action-primary-foreground: var(--color-neutral-950);
     --color-action-secondary-background: var(--color-neutral-700);

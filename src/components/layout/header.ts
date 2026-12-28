@@ -44,7 +44,7 @@ export class LayoutHeader extends HTMLElement {
 
     const links = NAV.map(({ href, label }) => {
       const isCurrent = label.toLowerCase() === current;
-      return `<a href="${href}"${isCurrent ? ' aria-current="page"' : ''}>${label}</a>`;
+      return `<span class="item"><a href="${href}"${isCurrent ? ' aria-current="page"' : ''}>${label}</a>${isCurrent ? '<span class="link-line" part="link-line"></span>' : ''}</span>`;
     }).join('');
 
     const languageButtons = LANGUAGES.map(
@@ -55,7 +55,6 @@ export class LayoutHeader extends HTMLElement {
     shadowRoot.adoptedStyleSheets = styleSheets;
     shadowRoot.innerHTML = `
       <div class="brand">
-        <img class="avatar" src="https://github.com/junyeongh.png?size=128" alt="" width="48" height="48" />
         <${nameTag} class="name"><a href="/">Junyeong Heo</a></${nameTag}>
         <div class="languages" role="group" aria-label="${LANGUAGE_CONTROL_LABEL}">${languageButtons}</div>
       </div>

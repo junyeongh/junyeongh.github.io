@@ -6,13 +6,13 @@
     <title>Junyeong Heo</title>
     <meta name="description" content="Personal site of Junyeong Heo." />
     <link rel="stylesheet" href="/styles/index.css" />
-    <script type="module" src="/components/index.ts"></script>
+    <script type="module" blocking="render" src="/components/index.ts"></script>
   </head>
 
   <body>
     <layout-header current="home"></layout-header>
 
-    <main class="wrap">
+    <main>
       <!--
       Copy lives in src/content/index.yaml;
       both languages are rendered here at build time and ?lang= picks which one shows.
