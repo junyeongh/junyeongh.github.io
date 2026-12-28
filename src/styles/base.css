@@ -16,23 +16,6 @@ h6 {
   font-weight: inherit;
 }
 
-a {
-  -webkit-text-decoration: inherit;
-  text-decoration: inherit;
-}
-
-a:not([href]) {
-  color: var(--color-text-secondary);
-  cursor: default;
-  text-decoration: none;
-}
-
-a[href^='http']::after {
-  color: gray;
-  content: ' ↗';
-  font-size: 0.8em;
-}
-
 /* ---- base ---- */
 html {
   -webkit-text-size-adjust: 100%;
@@ -40,17 +23,34 @@ html {
 
 body {
   margin: 0;
-  padding: 4rem 1.5rem 6rem;
+  padding: clamp(1.5rem, 7vw, 4rem) var(--space-4) var(--space-7);
   background: var(--color-surface-canvas);
   color: var(--color-text-primary);
   font-family: var(--font-family-body);
   font-size: var(--font-size-body);
   line-height: 1.7;
+  /* Korean breaks between words, not inside them. */
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+@media (width < 24rem) {
+  body {
+    padding-inline: var(--space-3);
+  }
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
 }
 
 h1 {
-  font-size: var(--font-size-xl);
-  font-weight: 600;
+  font-size: var(--font-size-lede);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
 }
 
 h2 {
@@ -58,14 +58,13 @@ h2 {
   font-weight: 600;
 }
 
-a {
-  color: inherit;
-  text-underline-offset: 0.2em;
-  text-decoration-thickness: 0.5px;
+h3 {
+  font-size: 1rem;
+  font-weight: 500;
+}
 
-  &:hover {
-    text-decoration-thickness: 1.5px;
-  }
+p {
+  margin: var(--space-3) 0 0;
 }
 
 /* ---- avoid a flash of unstyled custom elements ---- */
@@ -77,7 +76,8 @@ layout-footer:not(:defined) {
 
 layout-header:not(:defined) {
   display: block;
-  min-height: 4rem;
+  min-height: 6rem;
+  margin-bottom: var(--space-5);
 }
 
 /* ---- language variants (?lang=en|ko, see lib/i18n.ts) ---- */

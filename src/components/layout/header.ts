@@ -1,15 +1,14 @@
-import { UIDropdown, type DropdownChangeEvent } from '@/components/ui/dropdown';
 import { createShadowRoot, createStyleSheet } from '@/lib/components';
 import {
   LANGUAGES,
   LANGUAGE_LABELS,
   getLanguage,
-  isLanguage,
   localizeLinks,
   onLanguageChange,
   setLanguage,
   type Language,
 } from '@/lib/i18n';
+import linkStyles from '@/styles/link.css?inline';
 
 import styles from './header.css?inline';
 
@@ -21,40 +20,57 @@ type NavItem = {
 const NAV: readonly NavItem[] = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About' },
-  { href: '/resume/', label: 'Resume' },
-  { href: '/blog/', label: 'Blog' },
-  { href: 'https://github.com/junyeongh', label: 'GitHub' },
+  { href: '/experience', label: 'Experience' },
+  { href: '/contact', label: 'Contact' },
+  // A site of its own, so a full address: it gets the ↗ and no `?lang=`.
+  { href: 'https://junyeongh.github.io/blog/', label: 'Blog' },
 ];
 
 const LANGUAGE_CONTROL_LABEL = 'Display language';
 
-const styleSheet = createStyleSheet(styles);
+const styleSheets = [createStyleSheet(linkStyles), createStyleSheet(styles)];
 
+/**
+ * <layout-header current="about"></layout-header>
+ * `current` marks that page in the menu. On "home" the name is the page's <h1>;
+ * the other pages have an <h1> of their own.
+ */
 export class LayoutHeader extends HTMLElement {
   #unsubscribe: (() => void) | null = null;
 
   connectedCallback() {
-    const current = this.getAttribute('current') ?? '';
+    const current = (this.getAttribute('current') ?? '').toLowerCase();
+    const nameTag = current === 'home' ? 'h1' : 'p';
 
     const links = NAV.map(({ href, label }) => {
-      const isCurrent = label.toLowerCase() === current.toLowerCase();
+      const isCurrent = label.toLowerCase() === current;
       return `<a href="${href}"${isCurrent ? ' aria-current="page"' : ''}>${label}</a>`;
     }).join('');
 
+    const languageButtons = LANGUAGES.map(
+      (language) => `<button type="button" lang="${language}">${LANGUAGE_LABELS[language]}</button>`
+    ).join('<span aria-hidden="true">/</span>');
+
     const shadowRoot = createShadowRoot(this);
-    shadowRoot.adoptedStyleSheets = [styleSheet];
+    shadowRoot.adoptedStyleSheets = styleSheets;
     shadowRoot.innerHTML = `
       <div class="brand">
-        <p class="name"><a href="/">Junyeong Heo</a></p>
-        <nav aria-label="Primary">${links}</nav>
-      </div>`;
+        <img class="avatar" src="https://github.com/junyeongh.png?size=128" alt="" width="48" height="48" />
+        <${nameTag} class="name"><a href="/">Junyeong Heo</a></${nameTag}>
+        <div class="languages" role="group" aria-label="${LANGUAGE_CONTROL_LABEL}">${languageButtons}</div>
+      </div>
+      <nav aria-label="Primary">${links}</nav>`;
 
-    const dropdown = this.#createLanguageDropdown();
-    shadowRoot.append(dropdown);
+    const buttons = [...shadowRoot.querySelectorAll('button')];
+    buttons.forEach((button, index) => {
+      button.addEventListener('click', () => setLanguage(LANGUAGES[index]));
+    });
 
     // The nav lives in this shadow root, so it needs localizing on its own.
     const localize = (language: Language) => {
-      dropdown.value = language;
+      for (const button of buttons) {
+        button.setAttribute('aria-pressed', String(button.lang === language));
+      }
       localizeLinks(shadowRoot, language);
     };
 
@@ -65,31 +81,6 @@ export class LayoutHeader extends HTMLElement {
   disconnectedCallback() {
     this.#unsubscribe?.();
     this.#unsubscribe = null;
-  }
-
-  /** The language switcher. Selecting a language rewrites `?lang` in the URL. */
-  #createLanguageDropdown(): UIDropdown {
-    const dropdown = new UIDropdown();
-
-    // Choices are read from the light DOM on connect, so fill them in first.
-    for (const language of LANGUAGES) {
-      const option = document.createElement('option');
-      option.value = language;
-      option.textContent = LANGUAGE_LABELS[language];
-      dropdown.append(option);
-    }
-
-    dropdown.setAttribute('label', LANGUAGE_CONTROL_LABEL);
-    dropdown.setAttribute('align', 'end');
-
-    dropdown.addEventListener('change', (event) => {
-      const { value } = (event as DropdownChangeEvent).detail;
-      if (isLanguage(value)) {
-        setLanguage(value);
-      }
-    });
-
-    return dropdown;
   }
 }
 

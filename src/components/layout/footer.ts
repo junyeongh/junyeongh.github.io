@@ -1,18 +1,17 @@
 import { createShadowRoot, createStyleSheet } from '@/lib/components';
+import linkStyles from '@/styles/link.css?inline';
 
 import styles from './footer.css?inline';
 
-const styleSheet = createStyleSheet(styles);
+const styleSheets = [createStyleSheet(linkStyles), createStyleSheet(styles)];
 
 export class LayoutFooter extends HTMLElement {
   connectedCallback() {
     const shadowRoot = createShadowRoot(this);
-    shadowRoot.adoptedStyleSheets = [styleSheet];
+    shadowRoot.adoptedStyleSheets = styleSheets;
     shadowRoot.innerHTML = `
-    <p>&copy; ${new Date().getFullYear()} Junyeong Heo &middot;
-      <a href="mailto:yeong.heo@outlook.com">yeong.heo@outlook.com</a> &middot;
-      <a href="https://github.com/junyeongh">GitHub</a>
-    </p>`;
+      <a href="mailto:yeong.heo@outlook.com">yeong.heo@outlook.com</a>
+      <span>&copy; ${new Date().getFullYear()} Junyeong Heo</span>`;
   }
 }
 

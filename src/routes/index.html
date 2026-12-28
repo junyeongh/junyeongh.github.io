@@ -13,25 +13,24 @@
     <layout-header current="home"></layout-header>
 
     <main class="wrap">
-      <div class="identity">
-        <span class="avatar" role="img" aria-label="Junyeong Heo">
-          <img class="avatar-image" src="https://github.com/junyeongh.png?size=128" alt="" onerror="this.remove()" />
-          <span class="avatar-fallback">JH</span>
-        </span>
-        <h1>Junyeong Heo</h1>
-      </div>
-
       <!--
       Copy lives in src/content/index.yaml;
       both languages are rendered here at build time and ?lang= picks which one shows.
       See plugins/content.ts.
       -->
-      <div class="lede"><!-- content:lede --></div>
+      <div class="prose"><!-- content:lede --></div>
 
-      <ul class="linklist">
-        <li><a href="mailto:yeong.heo@outlook.com">yeong.heo@outlook.com</a></li>
-        <li><a href="https://github.com/junyeongh">GitHub</a></li>
-      </ul>
+      <section class="section">
+        <h2><span data-lang="en" lang="en">Writing</span><span data-lang="ko" lang="ko">글</span></h2>
+        <div>
+          <recent-posts feed="https://junyeongh.github.io/blog/rss.xml"></recent-posts>
+          <p>
+            <a href="https://junyeongh.github.io/blog/"
+              ><span data-lang="en" lang="en">All posts</span><span data-lang="ko" lang="ko">모든 글</span></a
+            >
+          </p>
+        </div>
+      </section>
     </main>
 
     <layout-footer></layout-footer>

@@ -8,36 +8,28 @@
     <link rel="stylesheet" href="/styles/index.css" />
     <script type="module" src="/components/index.ts"></script>
   </head>
+
   <body>
     <layout-header current="about"></layout-header>
 
     <main class="wrap">
-      <h1>About</h1>
+      <h1 class="visually-hidden">
+        <span data-lang="en" lang="en">About</span><span data-lang="ko" lang="ko">소개</span>
+      </h1>
 
-      <div class="lede"><!-- content:lede --></div>
+      <div class="prose lead"><!-- content:lede --></div>
 
-      <h2>Now</h2>
-      <p>Placeholder — what you are working on at the moment.</p>
-
-      <h2>Background</h2>
-      <p>Placeholder — where you have worked, what you studied, what you care about.</p>
-
-      <h2>Contact</h2>
-      <ul class="linklist">
-        <li>
-          Email <span class="note">— <a href="mailto:yeong.heo@outlook.com">yeong.heo@outlook.com</a></span>
-        </li>
-        <li>Discord <span class="note">— @junyeongh</span></li>
-        <li>Matrix <span class="note">— @junyeongh:matrix.org</span></li>
-      </ul>
-
-      <h2>Social</h2>
-      <ul class="linklist">
-        <li><a href="https://github.com/junyeongh">GitHub</a></li>
-        <li><a href="https://linkedin.com/in/junyeongh">LinkedIn</a></li>
-        <li><a href="https://hackers.pub/@junyeongh">Hackers' Pub</a></li>
-        <li><a href="https://bsky.app/profile/junyeongh.bsky.social">Bluesky</a></li>
-      </ul>
+      <!-- TODO: replace the placeholder text -->
+      <p lang="la">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore
+        magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
+        consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
+        pariatur.
+      </p>
+      <p lang="la">
+        Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem
+        aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.
+      </p>
     </main>
 
     <layout-footer></layout-footer>
