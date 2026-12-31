@@ -109,9 +109,9 @@ importers:
 
   .:
     dependencies:
-      '@fontsource/gowun-dodum':
-        specifier: ^6.0.0
-        version: 6.0.0
+      '@fontsource/gowun-batang':
+        specifier: ^6.0.1
+        version: 6.0.1
       '@kobalte/core':
         specifier: ^2.2.0
         version: 2.2.0(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)
@@ -265,8 +265,8 @@ packages:
   '@floating-ui/utils@0.2.13':
     resolution: {integrity: sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg==}
 
-  '@fontsource/gowun-dodum@6.0.0':
-    resolution: {integrity: sha512-nK7UyAoMAFwvIPXhr2Ux1EAkOww1WE4EQ9EhQ2aIvBlskcIGZZPggMDHuhVBfzlUbWoXgXmTgR9fF8sHvDlBNQ==}
+  '@fontsource/gowun-batang@6.0.1':
+    resolution: {integrity: sha512-jPg1ol+sU3Iaq8KlK6eHik0vMP4xz8Uma6Regt/TqRnSTIhL40pY1itcbD2xHXwAJTr50Yb5jdwF5qmaokPaXg==}
 
   '@internationalized/number@3.6.10':
     resolution: {integrity: sha512-3O/Lxb+GVotSWoHnDdAAMk1EZGvONa7hAKr+YCCMsSjpfbCg0Z7Yx1QrQueTCfJR+unaIBQ+yJqrN53WNPwyfA==}
@@ -1816,7 +1816,7 @@ snapshots:
 
   '@floating-ui/utils@0.2.13': {}
 
-  '@fontsource/gowun-dodum@6.0.0': {}
+  '@fontsource/gowun-batang@6.0.1': {}
 
   '@internationalized/number@3.6.10':
     dependencies:

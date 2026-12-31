@@ -9,7 +9,7 @@
   --color-accent: light-dark(#24705f, #8ccbb9);
 
   --font-sans: 'Pretendard Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-heading: 'Gowun Dodum', var(--font-sans);
+  --font-heading: 'Gowun Batang', var(--font-sans);
 
   --text-*: initial;
   --text-small: 0.875rem;

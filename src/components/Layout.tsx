@@ -74,7 +74,7 @@ export function Layout(props: ParentProps) {
       </noscript>
 
       <header class="wide:h-24 wide:shrink-0 wide:items-start flex items-center justify-between">
-        <div class="font-heading text-title/11">
+        <div class="font-heading text-title/11 font-bold">
           <Show when={path() === '/'} fallback={<p>{name()}</p>}>
             <h1>{name()}</h1>
           </Show>

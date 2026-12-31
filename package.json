@@ -17,7 +17,7 @@
     "lint": "oxlint src"
   },
   "dependencies": {
-    "@fontsource/gowun-dodum": "^6.0.0",
+    "@fontsource/gowun-batang": "^6.0.1",
     "@kobalte/core": "^2.2.0",
     "@lucide/solid": "^1.96.0",
     "@solidjs/web": "^2.0.6",
