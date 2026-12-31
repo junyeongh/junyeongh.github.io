@@ -18,7 +18,11 @@ export function Layout(props: ParentProps) {
   const page = usePage();
   const path = createMemo(() => page().path);
   const hash = createMemo(() => page().hash);
-  const [section, setSection] = createSignal('');
+  // The saved HTML is the same for every hash, and the first render has to match it.
+  const [section, setSection] = createSignal(() => {
+    path();
+    return isHydrated() ? hash() : '';
+  });
 
   let main!: HTMLElement;
   let jumpEnds = 0;
