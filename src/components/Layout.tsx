@@ -18,7 +18,7 @@ export function Layout(props: ParentProps) {
   const page = usePage();
   const path = createMemo(() => page().path);
   const hash = createMemo(() => page().hash);
-  // Follows the address until scrolling writes another section. The saved page has no hash, so hydration starts without it.
+  // The saved HTML is the same for every hash, and the first render has to match it.
   const [section, setSection] = createSignal(() => {
     path();
     return isHydrated() ? hash() : '';
