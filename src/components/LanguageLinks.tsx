@@ -2,7 +2,6 @@ import { Link } from '@tanstack/solid-router';
 import { For, Show } from 'solid-js';
 
 import type { Language } from '@/types';
-
 import { isHydrated, languageSearch } from '@/lib/language';
 import { usePage } from '@/lib/location';
 

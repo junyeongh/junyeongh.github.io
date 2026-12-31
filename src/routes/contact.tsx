@@ -1,9 +1,10 @@
 import { createFileRoute } from '@tanstack/solid-router';
 import { For, type ParentProps } from 'solid-js';
 
+import { pageHead } from '@/lib/head';
+
 import { ExternalLink } from '@/components/ExternalLink';
 import { Section } from '@/components/Section';
-import { pageHead } from '@/lib/head';
 
 const SOCIAL = [
   { name: 'GitHub', handle: 'junyeongh', href: 'https://github.com/junyeongh' },

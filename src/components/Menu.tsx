@@ -1,9 +1,10 @@
 import { Link } from '@tanstack/solid-router';
 import { For, Show } from 'solid-js';
 
-import { ExternalLink } from '@/components/ExternalLink';
 import { languageSearch, useLanguage } from '@/lib/language';
 import { usePage } from '@/lib/location';
+
+import { ExternalLink } from '@/components/ExternalLink';
 
 type MenuItem = {
   to: '/' | '/about' | '/contact';

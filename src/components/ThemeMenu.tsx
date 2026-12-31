@@ -3,6 +3,7 @@ import { Monitor, Moon, Sun } from '@lucide/solid';
 import { createSignal, For, onSettled } from 'solid-js';
 
 import type { Localized } from '@/types';
+import { useLanguage } from '@/lib/language';
 
 import {
   DropdownMenu,
@@ -11,7 +12,6 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { useLanguage } from '@/lib/language';
 
 const MODES = [
   { mode: 'system', Icon: Monitor, name: { en: 'System', ko: '시스템' } },

@@ -1,7 +1,8 @@
 import { createSignal, For, onSettled, Show } from 'solid-js';
 
-import { ExternalLink } from '@/components/ExternalLink';
 import { useLanguage } from '@/lib/language';
+
+import { ExternalLink } from '@/components/ExternalLink';
 
 const FEED = 'https://junyeongh.github.io/blog/rss.xml';
 const POST_COUNT = 3;

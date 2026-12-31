@@ -1,11 +1,12 @@
 import { Link } from '@tanstack/solid-router';
 import { createEffect, createMemo, createSignal, onSettled, Show, type ParentProps } from 'solid-js';
 
+import { isHydrated, languageSearch, setHydrated, useLanguage } from '@/lib/language';
+import { usePage } from '@/lib/location';
+
 import { LanguageLinks } from '@/components/LanguageLinks';
 import { Menu } from '@/components/Menu';
 import { ThemeMenu } from '@/components/ThemeMenu';
-import { isHydrated, languageSearch, setHydrated, useLanguage } from '@/lib/language';
-import { usePage } from '@/lib/location';
 
 const EMAIL = 'yeong.heo@outlook.com';
 

@@ -1,13 +1,15 @@
 import { createFileRoute } from '@tanstack/solid-router';
 
+import { pageHead } from '@/lib/head';
+import { useLanguage } from '@/lib/language';
+
 import { ExternalLink } from '@/components/ExternalLink';
 import { Prose } from '@/components/Prose';
 import { RecentPosts } from '@/components/RecentPosts';
 import { Section } from '@/components/Section';
+
 import en from '@/content/home.en.md';
 import ko from '@/content/home.ko.md';
-import { pageHead } from '@/lib/head';
-import { useLanguage } from '@/lib/language';
 
 const PAGES = { en, ko };
 
