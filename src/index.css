@@ -9,7 +9,7 @@
   --color-accent: light-dark(#24705f, #8ccbb9);
 
   --font-sans: 'Pretendard Variable', ui-sans-serif, system-ui, sans-serif;
-  /* For what is read; the menu, labels and notes stay in the sans. */
+  /* For running text and the titles above it; the interface and the entries in lists stay in the sans. */
   --font-serif: 'Noto Serif KR Variable', ui-serif, serif;
 
   --text-*: initial;

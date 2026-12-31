@@ -37,9 +37,9 @@ function About() {
           <For each={text().work.positions}>
             {(position) => (
               <li>
-                <h3 class="font-serif font-semibold">{position.title}</h3>
+                <h3 class="font-semibold">{position.title}</h3>
                 <p class="text-ink-soft text-small">{position.note}</p>
-                <p class="mt-1 font-serif">{position.text}</p>
+                <p class="mt-1">{position.text}</p>
               </li>
             )}
           </For>
@@ -50,7 +50,7 @@ function About() {
           <For each={text().projects.items}>
             {(project) => (
               <li>
-                <h3 class="font-serif font-semibold">
+                <h3 class="font-semibold">
                   <Show when={project.url} fallback={project.title}>
                     {(url) => <ExternalLink href={url()}>{project.title}</ExternalLink>}
                   </Show>
