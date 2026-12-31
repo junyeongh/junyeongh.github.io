@@ -17,15 +17,17 @@ export function SiteLink(props: ParentProps<{ href: string }>) {
       href={props.href}
       rel="external"
       target="_blank"
-      class="bg-accent/10 hover:bg-accent/20 relative flex w-fit max-w-full items-center gap-2 rounded-xl py-1 pr-3 pl-1.5 no-underline before:absolute before:inset-x-0 before:-inset-y-1 focus-visible:rounded-xl"
+      class="group relative flex w-fit max-w-full items-center gap-2.5 py-1 no-underline before:absolute before:inset-x-0 before:-inset-y-1"
     >
       {/* Icons are drawn for a light background, so the plate stays light in the dark theme. */}
-      <span class="grid size-6 shrink-0 place-items-center rounded-md bg-[light-dark(var(--color-surface),var(--color-ink))] text-[light-dark(var(--color-ink-soft),var(--color-surface))]">
+      <span class="ring-line grid size-7 shrink-0 place-items-center rounded-lg bg-[light-dark(var(--color-surface),var(--color-ink))] text-[light-dark(var(--color-ink-soft),var(--color-surface))] ring-1">
         <Show when={icon()} fallback={<Globe size={16} strokeWidth={1.5} aria-hidden="true" />}>
           {(url) => <img src={url()} alt="" width="16" height="16" />}
         </Show>
       </span>
-      <span class="after:text-ink-soft min-w-0 after:text-[0.8em] after:content-['_↗']">{props.children}</span>
+      <span class="after:text-ink-soft decoration-accent/55 min-w-0 underline group-hover:decoration-current after:text-[0.8em] after:content-['_↗']">
+        {props.children}
+      </span>
     </a>
   );
 }
