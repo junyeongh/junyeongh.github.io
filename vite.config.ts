@@ -44,7 +44,7 @@ export default defineConfig({
   },
   ssr: {
     // Node can't load the CSS files that src/App.tsx imports from these.
-    noExternal: ['@fontsource/gowun-batang', 'pretendard'],
+    noExternal: ['pretendard'],
   },
   build: {
     assetsInlineLimit: 0,

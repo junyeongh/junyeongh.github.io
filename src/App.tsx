@@ -1,4 +1,3 @@
-import '@fontsource/gowun-batang/700.css';
 import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 import { ColorModeProvider } from '@kobalte/core/color-mode';
 import { RouterProvider } from '@tanstack/solid-router';
