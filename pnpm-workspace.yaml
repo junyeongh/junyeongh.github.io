@@ -3,4 +3,5 @@ minimumReleaseAgeExclude:
   - solid-js
   - '@solidjs/*'
   - '@solid-primitives/*'
+  - '@kobalte/*'
   - '@tanstack/*'

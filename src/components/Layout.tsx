@@ -3,6 +3,7 @@ import { createEffect, createMemo, createSignal, onSettled, Show, type ParentPro
 
 import { LanguageLinks } from '@/components/LanguageLinks';
 import { Menu } from '@/components/Menu';
+import { ThemeMenu } from '@/components/ThemeMenu';
 import { isHydrated, languageSearch, setHydrated, useLanguage } from '@/lib/language';
 import { usePage } from '@/lib/location';
 
@@ -83,6 +84,7 @@ export function Layout(props: ParentProps) {
           class="text-small -mr-2 flex items-start justify-end"
         >
           <LanguageLinks />
+          <ThemeMenu />
         </div>
       </header>
 

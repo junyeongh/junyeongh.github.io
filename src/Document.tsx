@@ -1,5 +1,6 @@
 import type { ParentProps } from 'solid-js';
 
+import { ColorModeScript } from '@kobalte/core/color-mode';
 import { HydrationScript } from '@solidjs/web';
 
 /** Hides the English text of the saved page until the site has put the Korean in its place. */
@@ -11,6 +12,7 @@ export default function Document(props: ParentProps) {
       <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <ColorModeScript />
         <script innerHTML={markTranslating} />
         <HydrationScript />
       </head>

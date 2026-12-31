@@ -1,5 +1,6 @@
 import type { RequestEvent, ResponseStub } from '@solidjs/web';
 
+import { ColorModeProvider } from '@kobalte/core/color-mode';
 import { createMemoryHistory, RouterProvider } from '@tanstack/solid-router';
 
 import { createAppRouter } from '@/router';
@@ -20,5 +21,9 @@ export default async function setup(event: RequestEvent & { response: ResponseSt
     event.response.status = result.status;
   }
 
-  return () => <RouterProvider router={router} />;
+  return () => (
+    <ColorModeProvider>
+      <RouterProvider router={router} />
+    </ColorModeProvider>
+  );
 }
