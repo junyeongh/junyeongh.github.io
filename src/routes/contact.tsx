@@ -3,19 +3,24 @@ import { For, type ParentProps } from 'solid-js';
 
 import { pageHead } from '@/lib/head';
 
-import { ExternalLink } from '@/components/ExternalLink';
 import { Section } from '@/components/Section';
+import { SiteLink } from '@/components/SiteLink';
 
 const SOCIAL = [
   { name: 'GitHub', handle: 'junyeongh', href: 'https://github.com/junyeongh' },
   { name: 'LinkedIn', handle: 'junyeongh', href: 'https://linkedin.com/in/junyeongh' },
   { name: "Hackers' Pub", handle: '@junyeongh', href: 'https://hackers.pub/@junyeongh' },
-  { name: 'Bluesky', handle: '@junyeongh.bsky.social', href: 'https://bsky.app/profile/junyeongh.bsky.social' },
+  {
+    name: 'Bluesky',
+    handle: '@junyeongh',
+    server: '.bsky.social',
+    href: 'https://bsky.app/profile/junyeongh.bsky.social',
+  },
 ];
 
 function ContactRow(props: ParentProps<{ name: string }>) {
   return (
-    <div class="flex gap-4">
+    <div class="flex items-center gap-4">
       <dt class="text-ink-soft w-27 shrink-0">{props.name}</dt>
       <dd class="min-w-0 flex-1">{props.children}</dd>
     </div>
@@ -38,7 +43,11 @@ function Contact() {
           <For each={SOCIAL}>
             {(account) => (
               <ContactRow name={account.name}>
-                <ExternalLink href={account.href}>{account.handle}</ExternalLink>
+                <SiteLink href={account.href}>
+                  {account.handle}
+                  <wbr />
+                  {account.server}
+                </SiteLink>
               </ContactRow>
             )}
           </For>
