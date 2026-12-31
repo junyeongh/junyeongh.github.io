@@ -23,10 +23,13 @@ projects:
   items:
     - title: Lorem ipsum
       note: Dolor sit amet, consectetur adipiscing elit.
+      url:
     - title: Tempor incididunt
       note: Ut labore et dolore magna aliqua.
+      url:
     - title: Quis nostrud
       note: Exercitation ullamco laboris nisi ut aliquip.
+      url:
 ---
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam pellentesque ante eu est malesuada tincidunt. Sed vel molestie ipsum, vel blandit velit. Cras ut libero elementum, egestas lectus ut, tristique odio. Aenean sed urna nunc. Donec quis augue eget libero fringilla ultricies et eu nulla. Donec elementum metus vitae justo posuere, vitae laoreet urna commodo. Suspendisse et arcu quis dolor dapibus commodo ac vel sem. Curabitur a erat est.

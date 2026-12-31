@@ -1,9 +1,10 @@
 import { createFileRoute } from '@tanstack/solid-router';
-import { For } from 'solid-js';
+import { For, Show } from 'solid-js';
 
 import { pageHead } from '@/lib/head';
 import { useLanguage } from '@/lib/language';
 
+import { ExternalLink } from '@/components/ExternalLink';
 import { Prose } from '@/components/Prose';
 import { Section } from '@/components/Section';
 
@@ -49,7 +50,11 @@ function About() {
           <For each={text().projects.items}>
             {(project) => (
               <li>
-                <h3 class="font-semibold">{project.title}</h3>
+                <h3 class="font-semibold">
+                  <Show when={project.url} fallback={project.title}>
+                    {(url) => <ExternalLink href={url()}>{project.title}</ExternalLink>}
+                  </Show>
+                </h3>
                 <p class="text-ink-soft text-small">{project.note}</p>
               </li>
             )}
