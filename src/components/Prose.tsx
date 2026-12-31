@@ -23,7 +23,7 @@ export function Prose(props: { html: string }) {
 
   return (
     <div
-      class="[&_h2]:text-title [&_a[href^=http]]:after:text-ink-soft space-y-4 font-serif [&_a[href^=http]]:after:font-sans [&_a[href^=http]]:after:text-[0.8em] [&_a[href^=http]]:after:content-['_↗'] [&_h2]:font-semibold"
+      class="[&_h2]:text-title [&_a[href^=http]]:after:text-ink-soft space-y-4 font-serif [&_a[href^=http]]:after:font-sans [&_a[href^=http]]:after:text-[0.8em] [&_a[href^=http]]:after:content-['\00a0↗'] [&_h2]:font-semibold"
       onClick={followLink}
       // oxlint-disable-next-line solid/no-innerhtml -- only holds files of this repository
       innerHTML={props.html}
