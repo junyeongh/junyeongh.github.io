@@ -3,7 +3,7 @@
 @theme {
   --color-*: initial;
   --color-surface: light-dark(#f0f4f1, #18211f);
-  --color-ink: light-dark(#1f2f2b, #dce6e1);
+  --color-ink: light-dark(#1f2f2b, #d0dbd5);
   --color-ink-soft: light-dark(#566762, #9aaca6);
   --color-line: light-dark(#cfdbd5, #33423e);
   --color-accent: light-dark(#24705f, #8ccbb9);
