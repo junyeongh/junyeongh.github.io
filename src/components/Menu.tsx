@@ -49,6 +49,7 @@ export function Menu(props: MenuProps) {
                 hash={item.section}
                 activeOptions={{ exact: true, includeHash: item.section !== undefined }}
                 // The router joins an array with commas when the link is active.
+                // oxlint-disable-next-line solid/prefer-structured-class
                 class={`no-underline ${(item.section ? isMarked() : isOnPage()) ? 'text-accent' : 'text-ink-soft hover:text-accent'}`}
                 onClick={() => isOnPage() && props.onJump(item.section ?? '')}
               >

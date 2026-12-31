@@ -13,7 +13,8 @@
     "build": "pnpm run check:type && vite build && node scripts/prerender.ts",
     "preview": "vite preview",
     "fmt": "oxfmt",
-    "fmt:check": "oxfmt --check"
+    "fmt:check": "oxfmt --check",
+    "lint": "oxlint src"
   },
   "dependencies": {
     "@fontsource/gowun-dodum": "^6.0.0",
@@ -32,8 +33,10 @@
     "@tailwindcss/vite": "^4.3.5",
     "@tanstack/router-plugin": "1.169.0",
     "@types/node": "^26.6.12",
+    "eslint-plugin-solid": "~0.20.0",
     "marked": "^18.4.5",
     "oxfmt": "^0.84.0",
+    "oxlint": "~1.92.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.1.2",
     "vite": "^8.4.6"

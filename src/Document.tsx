@@ -13,6 +13,7 @@ export default function Document(props: ParentProps) {
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <ColorModeScript />
+        {/* oxlint-disable-next-line solid/no-innerhtml -- a constant, with nothing from outside in it */}
         <script innerHTML={markTranslating} />
         <HydrationScript />
       </head>

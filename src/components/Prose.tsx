@@ -25,6 +25,7 @@ export function Prose(props: { html: string }) {
     <div
       class="[&_a[href^=http]]:after:text-ink-soft space-y-4 [&_a[href^=http]]:after:text-[0.8em] [&_a[href^=http]]:after:content-['_↗']"
       onClick={followLink}
+      // oxlint-disable-next-line solid/no-innerhtml -- only holds files of this repository
       innerHTML={props.html}
     />
   );
