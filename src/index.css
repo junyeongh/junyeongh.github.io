@@ -1,0 +1,83 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-*: initial;
+  --color-surface: light-dark(#f0f4f1, #18211f);
+  --color-ink: light-dark(#1f2f2b, #dce6e1);
+  --color-ink-soft: light-dark(#566762, #9aaca6);
+  --color-line: light-dark(#cfdbd5, #33423e);
+  --color-accent: light-dark(#24705f, #8ccbb9);
+
+  --font-sans: 'Pretendard Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Gowun Dodum', var(--font-sans);
+
+  --text-*: initial;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5rem;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.75rem;
+  --text-title: 1.375rem;
+  --text-title--line-height: 2rem;
+
+  --breakpoint-*: initial;
+  --breakpoint-xs: 24rem;
+  --breakpoint-wide: 52rem;
+}
+
+/* Too short for a page that scrolls inside the window. */
+@custom-variant short (@media (height < 30rem));
+
+@utility fade-edges {
+  mask-image: linear-gradient(to bottom, transparent, #000 12px, #000 calc(100% - 32px), transparent);
+}
+
+@layer base {
+  /* Browsers without corner-shape keep the plain rounded corner. */
+  *,
+  ::before,
+  ::after {
+    corner-shape: squircle;
+  }
+
+  :root {
+    color-scheme: light dark;
+  }
+
+  body {
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    /* Korean breaks between words, not inside them. */
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    font-synthesis: none;
+  }
+
+  /* The text comes back by itself if the script that translates it never runs. */
+  [data-translating] :is(main, a[hreflang]) {
+    animation: hide-translating 4s step-end;
+  }
+
+  @keyframes hide-translating {
+    from {
+      visibility: hidden;
+    }
+  }
+
+  a {
+    text-decoration: underline 1px color-mix(in srgb, var(--color-accent) 55%, transparent);
+    text-underline-offset: 0.3em;
+  }
+
+  a:hover {
+    color: var(--color-accent);
+    text-decoration-color: currentcolor;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}

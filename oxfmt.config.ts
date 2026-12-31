@@ -1,6 +1,7 @@
 import { defineConfig } from 'oxfmt';
 
 export default defineConfig({
+  ignorePatterns: ['**/*.gen.*', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'skills-lock.json'],
   trailingComma: 'es5',
   tabWidth: 2,
   semi: true,

@@ -1,0 +1,6 @@
+# Solid 2 packages depend on each other's newest releases, so they can't wait for the minimum release age.
+minimumReleaseAgeExclude:
+  - solid-js
+  - '@solidjs/*'
+  - '@solid-primitives/*'
+  - '@tanstack/*'

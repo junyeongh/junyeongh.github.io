@@ -1,0 +1,33 @@
+import { createFileRoute } from '@tanstack/solid-router';
+
+import { ExternalLink } from '@/components/ExternalLink';
+import { Prose } from '@/components/Prose';
+import { Section } from '@/components/Section';
+import en from '@/content/home.en.md';
+import ko from '@/content/home.ko.md';
+import { pageHead } from '@/lib/head';
+import { useLanguage } from '@/lib/language';
+
+const PAGES = { en, ko };
+
+function Home() {
+  const language = useLanguage();
+  const page = () => PAGES[language()];
+  const text = () => page().frontmatter;
+
+  return (
+    <>
+      <Prose html={page().md} />
+      <Section title={text().writing}>
+        <p>
+          <ExternalLink href="https://junyeongh.github.io/blog/">{text().allPosts}</ExternalLink>
+        </p>
+      </Section>
+    </>
+  );
+}
+
+export const Route = createFileRoute('/')({
+  head: () => pageHead('/', { description: 'Personal site of Junyeong Heo.' }),
+  component: Home,
+});

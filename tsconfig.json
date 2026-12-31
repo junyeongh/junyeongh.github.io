@@ -3,9 +3,10 @@
     "strict": true,
     "target": "es2023",
     "module": "esnext",
-    "lib": ["ES2023", "DOM"],
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
     "types": ["vite/client", "node"],
-    "allowArbitraryExtensions": true,
+    "jsx": "preserve",
+    "jsxImportSource": "@solidjs/web",
     "skipLibCheck": true,
 
     /* Bundler mode */
@@ -26,5 +27,6 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src", "plugins", "vite.config.ts"]
+  "contentMappers": [{ "package": "@motherload/md" }],
+  "include": ["src", "scripts", "*.config.ts"]
 }
