@@ -8,7 +8,7 @@ export function ExternalLink(props: ParentProps<{ href: string; lang?: string }>
       lang={props.lang}
       rel="external"
       target="_blank"
-      class="after:text-ink-soft after:text-[0.8em] after:content-['_↗']"
+      class="after:text-ink-soft after:text-[0.8em] after:content-['\00a0↗']"
     >
       {props.children}
     </a>
