@@ -2,6 +2,7 @@ import { createFileRoute } from '@tanstack/solid-router';
 
 import { ExternalLink } from '@/components/ExternalLink';
 import { Prose } from '@/components/Prose';
+import { RecentPosts } from '@/components/RecentPosts';
 import { Section } from '@/components/Section';
 import en from '@/content/home.en.md';
 import ko from '@/content/home.ko.md';
@@ -19,6 +20,7 @@ function Home() {
     <>
       <Prose html={page().md} />
       <Section title={text().writing}>
+        <RecentPosts />
         <p>
           <ExternalLink href="https://junyeongh.github.io/blog/">{text().allPosts}</ExternalLink>
         </p>
