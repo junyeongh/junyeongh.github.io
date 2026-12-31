@@ -109,6 +109,9 @@ importers:
 
   .:
     dependencies:
+      '@fontsource-variable/noto-serif-kr':
+        specifier: ^6.0.1
+        version: 6.0.1
       '@kobalte/core':
         specifier: ^2.2.0
         version: 2.2.0(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)
@@ -261,6 +264,9 @@ packages:
 
   '@floating-ui/utils@0.2.13':
     resolution: {integrity: sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg==}
+
+  '@fontsource-variable/noto-serif-kr@6.0.1':
+    resolution: {integrity: sha512-LHAcF0xgUTbTnFMyrqc/8y1kSxM3sVVM0pq50r+ReRcl+ZorYQHpN3FcRuFXeMv4Zd9QfBA2QIG92DykA5POwg==}
 
   '@internationalized/number@3.6.10':
     resolution: {integrity: sha512-3O/Lxb+GVotSWoHnDdAAMk1EZGvONa7hAKr+YCCMsSjpfbCg0Z7Yx1QrQueTCfJR+unaIBQ+yJqrN53WNPwyfA==}
@@ -1809,6 +1815,8 @@ snapshots:
       '@floating-ui/utils': 0.2.13
 
   '@floating-ui/utils@0.2.13': {}
+
+  '@fontsource-variable/noto-serif-kr@6.0.1': {}
 
   '@internationalized/number@3.6.10':
     dependencies:

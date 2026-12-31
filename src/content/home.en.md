@@ -3,7 +3,7 @@ writing: Writing
 allPosts: All posts
 ---
 
-Hello, world!
+## Hello, world!
 
 I'm Junyeong Heo, a programming enthusiast from South Korea.  
 I appreciate you spending some time visiting this page.

@@ -17,6 +17,7 @@
     "lint": "oxlint src"
   },
   "dependencies": {
+    "@fontsource-variable/noto-serif-kr": "^6.0.1",
     "@kobalte/core": "^2.2.0",
     "@lucide/solid": "^1.96.0",
     "@solidjs/web": "^2.0.6",
